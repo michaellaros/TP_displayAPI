@@ -26,12 +26,13 @@ namespace DisplayOrder.Services
                     con.Open();
                     string query = @$"UPDATE [dbo].[Diplay_Order]
                                  SET 
-                                    [order_status] = {update.order_status},
+                                    [order_status] = @order_status,
                                     [Update_date] = GetDate()
-                                    WHERE [order_id] = {update.order_id}";
+                                    WHERE [order_id] = @order_id";
                     using (SqlCommand cmd = new SqlCommand(query, con))
-
                     {
+                        cmd.Parameters.AddWithValue("@order_status", update.order_status);
+                        cmd.Parameters.AddWithValue("@order_id", update.order_id);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -112,12 +113,18 @@ namespace DisplayOrder.Services
                         });
                         if (itemIds.Count > 0)
                         {
+                            var parameters = itemIds.Select((id, index) => "@id" + index).ToArray();
+                            var idClause = string.Join(",", parameters);
+
+
                             cmd.CommandText = $@"select i.id,isnull(it.Value,i.Name) name
                             from [TPKioskDB].dbo.RestaurantItem i
                             left join [TPKioskDB].dbo.RestaurantItemTranslation it on i.ID = it.ID_Item
-	                            and it.Language = '{language}' and it.Field ='Name' 
-                            where i.ID in({string.Join(",", itemIds)})";
-
+	                            and it.Language = @language and it.Field ='Name' 
+                            where i.ID in({idClause})";
+                            cmd.Parameters.AddWithValue("@language", language);
+                            for (int i = 0; i < itemIds.Count; i++)
+                                cmd.Parameters.AddWithValue("@id" + i, itemIds[i]);
                             Dictionary<string, string> map = new Dictionary<string, string>();
 
                             using (SqlDataReader reader = cmd.ExecuteReader())
@@ -256,11 +263,12 @@ namespace DisplayOrder.Services
                                 [Cod_Consumation],
                                 [EmployeeId],
                                 [EmployeeName])
-                                SELECT @json, @orderNumber,1,'{order.Cod_Consumation}',@id,'POS'";
+                                SELECT @json, @orderNumber,1,@cod_consumation,@id,'POS'";
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         cmd.Parameters.AddWithValue("@orderNumber", orderNumber);
                         cmd.Parameters.AddWithValue("@id", order.kioskId);
+                        cmd.Parameters.AddWithValue("@cod_consumation", order.Cod_Consumation);
                         cmd.Parameters.AddWithValue("@json", JsonConvert.SerializeObject(order.order));
 
                         int rowcount = cmd.ExecuteNonQuery();
@@ -308,7 +316,46 @@ namespace DisplayOrder.Services
             };
         }
 
+        public Dictionary<string, string> GetItemNames(List<string> ids, string language)
+        {
+            Dictionary<string, string> result = new Dictionary<string, string>();
+            var parameters = ids.Select((id, index) => "@id" + index).ToArray();
+            var idClause = string.Join(",", parameters);
+            string query = @$"SELECT i.ID
+                                ,isnull(t.[Value],i.Name) name
+                        FROM RestaurantItem i
+	                        left join [dbo].[RestaurantItemTranslation] t 
+		                        on i.ID = t.ID_Item 
+			                        and language = @language
+			                        and Field = 'Name'
+                        where i.ID in ({idClause})";
+            using (SqlConnection con = new SqlConnection(_configuration.GetSection("appsettings").GetValue<string>("connectionstring")))
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@language", language);
+                    for (int i = 0; i < ids.Count; i++)
+                        cmd.Parameters.AddWithValue("@id" + i, ids[i]);
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (!reader.HasRows)
+                        {
+                            con.Close();
+                            return null;
+                        }
 
+                        while (reader.Read())
+                        {
+                            result.Add(reader["ID"].ToString()!, reader["name"].ToString()!);
+                        }
+                    }
+                }
+                con.Close();
+            }
+
+            return result;
+        }
 
 
 
