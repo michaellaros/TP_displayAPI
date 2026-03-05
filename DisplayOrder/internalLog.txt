@@ -1,0 +1,27 @@
+2025-07-28 16:41:45.7397 Info Message Template Auto Format enabled
+2025-07-28 16:41:45.9042 Info Registered target NLog.Targets.FileTarget(Name=alldata)
+2025-07-28 16:41:45.9042 Info Registered target NLog.Targets.FileTarget(Name=http-requests)
+2025-07-28 16:41:45.9807 Info Validating config: TargetNames=alldata, http-requests, ConfigItems=44, FilePath=C:\Repos\TP_displayAPI\DisplayOrder\bin\Debug\net7.0\nlog.config
+2025-07-28 16:41:48.5944 Warn FileTarget(Name=alldata): Failed to create file appender: C:\inetpub\wwwroot\TPDisplayOrderAPI\AppLogs\TPDisplayOrderAPI-2025-07-28.log Exception: System.UnauthorizedAccessException: Access to the path 'C:\inetpub\wwwroot\TPDisplayOrderAPI\AppLogs' is denied.
+   at System.IO.FileSystem.CreateDirectory(String fullPath, Byte[] securityDescriptor)
+   at System.IO.Directory.CreateDirectory(String path)
+   at NLog.Internal.FileAppenders.BaseFileAppender.CreateFileStream(Boolean allowFileSharedWriting, Int32 overrideBufferSize)
+   at NLog.Internal.FileAppenders.SingleProcessFileAppender..ctor(String fileName, ICreateFileParameters parameters)
+   at NLog.Internal.FileAppenders.SingleProcessFileAppender.Factory.NLog.Internal.FileAppenders.IFileAppenderFactory.Open(String fileName, ICreateFileParameters parameters)
+   at NLog.Internal.FileAppenders.FileAppenderCache.CreateAppender(String fileName, Int32 freeSpot)
+2025-07-28 16:43:48.0530 Info Message Template Auto Format enabled
+2025-07-28 16:43:48.2170 Info Registered target NLog.Targets.FileTarget(Name=alldata)
+2025-07-28 16:43:48.2170 Info Registered target NLog.Targets.FileTarget(Name=http-requests)
+2025-07-28 16:43:48.2792 Info Validating config: TargetNames=alldata, http-requests, ConfigItems=44, FilePath=C:\Repos\TP_displayAPI\DisplayOrder\bin\Debug\net7.0\nlog.config
+2025-07-28 16:43:49.3813 Warn FileTarget(Name=alldata): Failed to create file appender: C:\inetpub\wwwroot\TPDisplayOrderAPI\AppLogs\TPDisplayOrderAPI-2025-07-28.log Exception: System.UnauthorizedAccessException: Access to the path 'C:\inetpub\wwwroot\TPDisplayOrderAPI\AppLogs' is denied.
+   at System.IO.FileSystem.CreateDirectory(String fullPath, Byte[] securityDescriptor)
+   at System.IO.Directory.CreateDirectory(String path)
+   at NLog.Internal.FileAppenders.BaseFileAppender.CreateFileStream(Boolean allowFileSharedWriting, Int32 overrideBufferSize)
+   at NLog.Internal.FileAppenders.SingleProcessFileAppender..ctor(String fileName, ICreateFileParameters parameters)
+   at NLog.Internal.FileAppenders.SingleProcessFileAppender.Factory.NLog.Internal.FileAppenders.IFileAppenderFactory.Open(String fileName, ICreateFileParameters parameters)
+   at NLog.Internal.FileAppenders.FileAppenderCache.CreateAppender(String fileName, Int32 freeSpot)
+2025-07-28 16:45:11.1755 Info Message Template Auto Format enabled
+2025-07-28 16:45:11.3097 Info Registered target NLog.Targets.FileTarget(Name=alldata)
+2025-07-28 16:45:11.3386 Info Registered target NLog.Targets.FileTarget(Name=http-requests)
+2025-07-28 16:45:11.3975 Info Validating config: TargetNames=alldata, http-requests, ConfigItems=44, FilePath=C:\Repos\TP_displayAPI\DisplayOrder\bin\Debug\net7.0\nlog.config
+2025-07-28 16:45:12.4119 Info Validating config: TargetNames=alldata, http-requests, ConfigItems=44, FilePath=C:\Repos\TP_displayAPI\DisplayOrder\bin\Debug\net7.0\nlog.config

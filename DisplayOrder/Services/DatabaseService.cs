@@ -308,7 +308,42 @@ namespace DisplayOrder.Services
             };
         }
 
+        public Dictionary<string, string> GetItemNames(List<string> ids, string language)
+        {
+            Dictionary<string, string> result = new Dictionary<string, string>();
+            string query = @$"SELECT i.ID
+                                ,isnull(t.[Value],i.Name) name
+                        FROM RestaurantItem i
+	                        left join [dbo].[RestaurantItemTranslation] t 
+		                        on i.ID = t.ID_Item 
+			                        and language = @language
+			                        and Field = 'Name'
+                        where i.ID in ({string.Join(",", ids)})";
+            using (SqlConnection con = new SqlConnection(_configuration.GetSection("appsettings").GetValue<string>("connectionstring")))
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@language", language);
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (!reader.HasRows)
+                        {
+                            con.Close();
+                            return null;
+                        }
 
+                        while (reader.Read())
+                        {
+                            result.Add(reader["ID"].ToString()!, reader["name"].ToString()!);
+                        }
+                    }
+                }
+                con.Close();
+            }
+
+            return result;
+        }
 
 
 
